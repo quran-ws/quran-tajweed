@@ -12,8 +12,10 @@ import { compileRule, parseCase, parseGroup } from '../src/compile.js'
 import { normalize } from '../src/normalize.js'
 import {
   ALEF,
+  ALEF_MAQSURA,
   DAMMA,
   FATHA,
+  FATHATAN,
   KASRA,
   SHADDA,
   SMALL_WAW,
@@ -28,6 +30,7 @@ const BA = '\u{0628}'
 const TA = '\u{062A}'
 const NOON = '\u{0646}'
 const HA = '\u{0647}'
+const LAM = '\u{0644}'
 
 /** Compiles a pattern and reports what it finds in normalised text. */
 function findIn(caseText: string, text: string, scope: 'within-word' | 'across-words' | 'either' = 'within-word') {
@@ -75,6 +78,15 @@ describe('compiled behaviour', () => {
     // Written نّ, the pattern must still match نَّ once normalisation has put the
     // fatha between the letter and its shadda.
     expect(findIn(NOON + SHADDA, NOON + SHADDA + FATHA)).toHaveLength(1)
+  })
+
+  it('tolerates the shadda that normalisation moves between a tanween and its seat', () => {
+    // A doubled letter carrying fathatan is written letter + shadda + fathatan +
+    // alef; normalised it is letter + fathatan + shadda + alef, so an alternative
+    // written as fathatan + alef has to step over the shadda.
+    expect(findIn(FATHATAN + ALEF, LAM + SHADDA + FATHATAN + ALEF)).toHaveLength(1)
+    expect(findIn(FATHATAN + ALEF_MAQSURA, LAM + SHADDA + FATHATAN + ALEF_MAQSURA)).toHaveLength(1)
+    expect(findIn(FATHATAN + ALEF, LAM + FATHATAN + ALEF)).toHaveLength(1)
   })
 
   it('does not match a vowelled waw when the group means a madd letter', () => {

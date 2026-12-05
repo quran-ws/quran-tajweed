@@ -206,6 +206,18 @@ export function compileGroup(group: string): string {
     ),
   )
 
+  // The same move puts the shadda of a doubled letter carrying tanween between
+  // the tanween and the alef (or alef maqsura) that seats it: the first word of
+  // 17:20 is letter + fathatan + shadda + alef once normalised, so the alternative written
+  // ًا has to tolerate the shadda in between, or every noon-sakin rule misses
+  // tanween on a doubled letter.
+  alternatives = alternatives.map((alternative) =>
+    alternative.replace(
+      new RegExp(`(\\u{064B})([\\u{0627}\\u{0649}])`, 'gu'),
+      `$1${escapeCodePoint(SHADDA)}?$2`,
+    ),
+  )
+
   // A group listing both the bare and the sakin form of waw or yeh is describing
   // a madd or leen letter, which is by definition unvowelled. Without this, the
   // bare alternative would match any waw at all — including the vowelled waw of
