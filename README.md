@@ -4,9 +4,6 @@
 
 **Tajweed rules applied to their exact places in the Quran, reviewed by specialists and ready for use in applications.**
 
-<a href="https://quran.ws/blocks/quran-tajweed"><img alt="See it work" src="https://img.shields.io/badge/See_it_work-15705D?style=for-the-badge&labelColor=102F29"></a>
-<a href="https://quran.ws/docs/reference/quran-tajweed"><img alt="Documentation" src="https://img.shields.io/badge/Documentation-102F29?style=for-the-badge&labelColor=102F29"></a>
-
 </div>
 
 Use it for Tajweed colouring, explaining rules while reading, and building recitation and Tajweed-learning tools.
@@ -29,18 +26,6 @@ npm i @quran.ws/tajwid @quran.ws/tajwid-rules @quran.ws/tajwid-annotations
 # whose assets are the whole corpus:
 gh release download v0.4.3 -R quran-ws/quran-tajweed
 ```
-
-## Where the documentation is
-
-Everything about using it lives on the site. This repository is the source.
-
-| | |
-|---|---|
-| **Overview and demo** | [quran.ws/blocks/quran-tajweed](https://quran.ws/blocks/quran-tajweed) |
-| **Reference** | [quran.ws/docs/reference/quran-tajweed](https://quran.ws/docs/reference/quran-tajweed) |
-| **Add Tajwīd highlighting** | [quran.ws/docs/build/tajweed](https://quran.ws/docs/build/tajweed) |
-| **Work offline** | [quran.ws/docs/build/offline](https://quran.ws/docs/build/offline) |
-| **Licensing in full** | [quran.ws/docs/reference/licensing](https://quran.ws/docs/reference/licensing) |
 
 ## What is in here
 
