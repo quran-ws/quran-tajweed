@@ -171,6 +171,14 @@ const EXPECTATIONS: readonly Expectation[] = [
     exactlyOccurrences: 0,
     why: 'ياء مدية يليها حرف مشدد — لا يقع في القرآن',
   },
+  {
+    rule: 'idgham-bi-ghunnah-tanween.1',
+    // 17:20 opens with fathatan on a doubled letter, before a noon. Normalised,
+    // the shadda sits between the tanween and its seat alef.
+    matches: ['17:20', '2:22'],
+    exactlyOccurrences: 1217,
+    why: 'تنوين فتح على حرف مشدد يليه حرف من حروف «يومن» — الشدة لا تمنع الحكم',
+  },
 ]
 
 let failures = 0

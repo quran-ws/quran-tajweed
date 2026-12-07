@@ -315,3 +315,37 @@ openings. Four other rules move with them:
   is not a character in the text. The notation cannot see spelled-out names —
   the same limit that keeps المد اللازم الحرفي from splitting into مثقل and
   مخفف. Right ruling, wrong letter; it is no longer claimed.
+
+## Tanween on a doubled letter was invisible to every tanween rule
+
+The mushaf writes a doubled letter that carries fathatan as letter + shadda +
+fathatan + alef (the first word of 17:20, for example). Normalisation
+puts the shadda after the vowel it shares a letter with, so the engine sees
+letter + fathatan + shadda + alef. Every rule that spells the tanween as
+fathatan + alef, or fathatan + alef maqsura, required those two to touch, so the
+shadda between them hid the tanween from all of them.
+
+The group compiler now lets such an alternative step over that shadda, the
+same allowance it already makes for the vowel that moves in front of one. No
+pattern changed and nothing was removed; 596 spans were added across 13 rules:
+
+| | Was | Now |
+|---|---|---|
+| `madd-iwad.1` | 2,895 | 3,141 |
+| `idgham-bi-ghunnah-tanween.1` | 1,138 | 1,217 |
+| `idgham-naqis-tanween.1` | 775 | 839 |
+| `ikhfa-haqiqi-tanween.1` | 633 | 674 |
+| `idgham-kamil-tanween.1` | 646 | 684 |
+| `izhar-halqi-tanween.1` | 489 | 523 |
+| `ikhfa-ghunnah-tarqeeq.2` | 515 | 540 |
+| `idgham-bila-ghunnah-tanween.1` | 283 | 306 |
+| `tafkheem-rank-1-jazari.3` | 178 | 200 |
+| `ikhfa-ghunnah-tafkheem.2` | 113 | 122 |
+| `ikhfa-ghunnah-tarqeeq.4` | 422 | 429 |
+| `iqlab-tanween.1` | 82 | 88 |
+| `mutamathilain-idgham-kamil.26` | 29 | 31 |
+
+Each addition is the ruling the rule already gives the same tanween on an
+undoubled letter: the Jazariyyah gives tanween one ruling with the sakin noon
+(«وحكم تنوين ونون يلفى ... إظهار ادغام وقلب اخفا»), and a shadda on the letter
+that carries it does not change what follows it.
