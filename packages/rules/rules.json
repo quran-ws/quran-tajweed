@@ -1606,11 +1606,61 @@
       "case": "دْ + ت",
       "focus": [0, 1],
       "scope": "either",
-      "status": "stable",
+      "status": "disputed",
       "label": {
         "ar": "اذا جاءت دال ساكنة بعدها تاء"
       },
-      "startFrom": "دْ"
+      "startFrom": "دْ",
+      "disputed": {
+        "finding": "Files a sākin dāl followed by tāʾ under mutamathilain (two identical letters). They are two different letters that share one makhraj — both are articulated from the tip of the tongue against the roots of the upper front teeth (makhraj al-ṭāʾ wa-l-dāl wa-l-tāʾ) — which is the definition of mutajānisain, not mutamathilain. Ibn al-Jazarī, al-Muqaddimah al-Jazariyyah, bāb al-idghām: «وأوَّلَيْ مِثْلٍ وجِنْسٍ إنْ سَكَنْ أدْغِمْ», naming mithl and jins as two kinds; the commentaries define mithlān as letters alike in makhraj and ṣifāt and jinsān as letters sharing a makhraj but differing in ṣifāt. The idghām itself, and its being kāmil, is not in question, so every span the rule emits is the right letters with the wrong hukum: the label shown to a reader says 'two identical letters' where the letters differ. The corpus already has the category mutajanisain-sagheer (mutajanisain-idgham-naqis, mutajanisain-ikhfa-shafawi) but no idghām kāmil hukum under it, so moving the rule would mean a new hukum and a new rule id, which breaks the id contract. Recorded here instead; the pattern and its spans are unchanged.",
+        "raised_by": "review against the Verses app's QUL tajweed data, 2026-12-05; all 45 spans of the rule (44 ayahs) listed",
+        "occurrences": [
+          "2:233",
+          "2:256",
+          "3:194",
+          "4:20",
+          "4:89",
+          "5:89",
+          "5:110",
+          "6:94",
+          "7:44",
+          "8:42",
+          "8:56",
+          "9:1",
+          "9:4",
+          "9:5",
+          "9:7",
+          "9:117",
+          "11:30",
+          "11:34",
+          "12:32",
+          "12:47",
+          "12:51",
+          "14:22",
+          "16:91",
+          "16:94",
+          "17:8",
+          "17:74",
+          "18:36",
+          "18:51",
+          "18:79",
+          "19:33",
+          "20:86",
+          "26:22",
+          "27:23",
+          "27:24",
+          "29:35",
+          "29:38",
+          "37:56",
+          "40:8",
+          "41:21",
+          "43:24",
+          "54:15",
+          "61:5",
+          "74:14",
+          "109:4"
+        ]
+      }
     },
     {
       "id": "mutamathilain-idgham-kamil.33",
@@ -1618,11 +1668,19 @@
       "case": "ذْ + ظ",
       "focus": [0, 1],
       "scope": "either",
-      "status": "stable",
+      "status": "disputed",
       "label": {
         "ar": "اذا جاءت ذال ساكنة بعدها ظاء"
       },
-      "startFrom": "ذْ"
+      "startFrom": "ذْ",
+      "disputed": {
+        "finding": "Files a sākin dhāl followed by ẓāʾ under mutamathilain (two identical letters). They are two different letters that share one makhraj — both are articulated from the tip of the tongue against the edges of the upper front teeth (makhraj al-ẓāʾ wa-l-dhāl wa-l-thāʾ) — which is the definition of mutajānisain, not mutamathilain. Ibn al-Jazarī, al-Muqaddimah al-Jazariyyah, bāb al-idghām: «وأوَّلَيْ مِثْلٍ وجِنْسٍ إنْ سَكَنْ أدْغِمْ», naming mithl and jins as two kinds; the commentaries define mithlān as letters alike in makhraj and ṣifāt and jinsān as letters sharing a makhraj but differing in ṣifāt. The idghām itself, and its being kāmil, is not in question, so every span the rule emits is the right letters with the wrong hukum: the label shown to a reader says 'two identical letters' where the letters differ. The corpus already has the category mutajanisain-sagheer (mutajanisain-idgham-naqis, mutajanisain-ikhfa-shafawi) but no idghām kāmil hukum under it, so moving the rule would mean a new hukum and a new rule id, which breaks the id contract. Recorded here instead; the pattern and its spans are unchanged.",
+        "raised_by": "review against the Verses app's QUL tajweed data, 2026-12-05; all 2 spans of the rule (2 ayahs) listed",
+        "occurrences": [
+          "4:64",
+          "43:39"
+        ]
+      }
     },
     {
       "id": "mutamathilain-idgham-kamil.34",
@@ -1630,11 +1688,23 @@
       "case": "تْ + ط",
       "focus": [0, 1],
       "scope": "either",
-      "status": "stable",
+      "status": "disputed",
       "label": {
         "ar": "اذا جاءت تاء ساكنة بعدها طاء"
       },
-      "startFrom": "تْ"
+      "startFrom": "تْ",
+      "disputed": {
+        "finding": "Files a sākin tāʾ followed by ṭāʾ under mutamathilain (two identical letters). They are two different letters that share one makhraj — both are articulated from the tip of the tongue against the roots of the upper front teeth — which is the definition of mutajānisain, not mutamathilain. Ibn al-Jazarī, al-Muqaddimah al-Jazariyyah, bāb al-idghām: «وأوَّلَيْ مِثْلٍ وجِنْسٍ إنْ سَكَنْ أدْغِمْ», naming mithl and jins as two kinds; the commentaries define mithlān as letters alike in makhraj and ṣifāt and jinsān as letters sharing a makhraj but differing in ṣifāt. The idghām itself, and its being kāmil, is not in question, so every span the rule emits is the right letters with the wrong hukum: the label shown to a reader says 'two identical letters' where the letters differ. The corpus already has the category mutajanisain-sagheer (mutajanisain-idgham-naqis, mutajanisain-ikhfa-shafawi) but no idghām kāmil hukum under it, so moving the rule would mean a new hukum and a new rule id, which breaks the id contract. Recorded here instead; the pattern and its spans are unchanged.",
+        "raised_by": "review against the Verses app's QUL tajweed data, 2026-12-05; all 7 spans of the rule (6 ayahs) listed",
+        "occurrences": [
+          "3:69",
+          "3:72",
+          "3:122",
+          "4:113",
+          "33:13",
+          "61:14"
+        ]
+      }
     },
     {
       "id": "mutamathilain-idgham-kamil.35",
@@ -1642,11 +1712,19 @@
       "case": "تْ + د",
       "focus": [0, 1],
       "scope": "either",
-      "status": "stable",
+      "status": "disputed",
       "label": {
         "ar": "اذا جاءت تاء ساكنة بعدها دال"
       },
-      "startFrom": "تْ"
+      "startFrom": "تْ",
+      "disputed": {
+        "finding": "Files a sākin tāʾ followed by dāl under mutamathilain (two identical letters). They are two different letters that share one makhraj — both are articulated from the tip of the tongue against the roots of the upper front teeth — which is the definition of mutajānisain, not mutamathilain. Ibn al-Jazarī, al-Muqaddimah al-Jazariyyah, bāb al-idghām: «وأوَّلَيْ مِثْلٍ وجِنْسٍ إنْ سَكَنْ أدْغِمْ», naming mithl and jins as two kinds; the commentaries define mithlān as letters alike in makhraj and ṣifāt and jinsān as letters sharing a makhraj but differing in ṣifāt. The idghām itself, and its being kāmil, is not in question, so every span the rule emits is the right letters with the wrong hukum: the label shown to a reader says 'two identical letters' where the letters differ. The corpus already has the category mutajanisain-sagheer (mutajanisain-idgham-naqis, mutajanisain-ikhfa-shafawi) but no idghām kāmil hukum under it, so moving the rule would mean a new hukum and a new rule id, which breaks the id contract. Recorded here instead; the pattern and its spans are unchanged.",
+        "raised_by": "review against the Verses app's QUL tajweed data, 2026-12-05; all 2 spans of the rule (2 ayahs) listed",
+        "occurrences": [
+          "7:189",
+          "10:89"
+        ]
+      }
     },
     {
       "id": "mutamathilain-idgham-kamil.36",
@@ -1654,11 +1732,18 @@
       "case": "بْ + م",
       "focus": [0, 1],
       "scope": "either",
-      "status": "stable",
+      "status": "disputed",
       "label": {
         "ar": "اذا جاءت باء ساكنة بعدها ميم"
       },
-      "startFrom": "بْ"
+      "startFrom": "بْ",
+      "disputed": {
+        "finding": "Files a sākin bāʾ followed by mīm under mutamathilain (two identical letters). They are two different letters that share one makhraj — both are articulated from the two lips — which is the definition of mutajānisain, not mutamathilain. Ibn al-Jazarī, al-Muqaddimah al-Jazariyyah, bāb al-idghām: «وأوَّلَيْ مِثْلٍ وجِنْسٍ إنْ سَكَنْ أدْغِمْ», naming mithl and jins as two kinds; the commentaries define mithlān as letters alike in makhraj and ṣifāt and jinsān as letters sharing a makhraj but differing in ṣifāt. The idghām itself, and its being kāmil, is not in question, so every span the rule emits is the right letters with the wrong hukum: the label shown to a reader says 'two identical letters' where the letters differ. The corpus already has the category mutajanisain-sagheer (mutajanisain-idgham-naqis, mutajanisain-ikhfa-shafawi) but no idghām kāmil hukum under it, so moving the rule would mean a new hukum and a new rule id, which breaks the id contract. Recorded here instead; the pattern and its spans are unchanged.",
+        "raised_by": "review against the Verses app's QUL tajweed data, 2026-12-05; its one span listed",
+        "occurrences": [
+          "11:42"
+        ]
+      }
     },
     {
       "id": "mutamathilain-idgham-kamil.37",
@@ -1666,11 +1751,18 @@
       "case": "ثْ + ذ",
       "focus": [0, 1],
       "scope": "either",
-      "status": "stable",
+      "status": "disputed",
       "label": {
         "ar": "اذا جاءت ثاء ساكنة بعدها ذال"
       },
-      "startFrom": "ثْ"
+      "startFrom": "ثْ",
+      "disputed": {
+        "finding": "Files a sākin thāʾ followed by dhāl under mutamathilain (two identical letters). They are two different letters that share one makhraj — both are articulated from the tip of the tongue against the edges of the upper front teeth — which is the definition of mutajānisain, not mutamathilain. Ibn al-Jazarī, al-Muqaddimah al-Jazariyyah, bāb al-idghām: «وأوَّلَيْ مِثْلٍ وجِنْسٍ إنْ سَكَنْ أدْغِمْ», naming mithl and jins as two kinds; the commentaries define mithlān as letters alike in makhraj and ṣifāt and jinsān as letters sharing a makhraj but differing in ṣifāt. The idghām itself, and its being kāmil, is not in question, so every span the rule emits is the right letters with the wrong hukum: the label shown to a reader says 'two identical letters' where the letters differ. The corpus already has the category mutajanisain-sagheer (mutajanisain-idgham-naqis, mutajanisain-ikhfa-shafawi) but no idghām kāmil hukum under it, so moving the rule would mean a new hukum and a new rule id, which breaks the id contract. Recorded here instead; the pattern and its spans are unchanged.",
+        "raised_by": "review against the Verses app's QUL tajweed data, 2026-12-05; its one span listed",
+        "occurrences": [
+          "7:176"
+        ]
+      }
     },
     {
       "id": "mutajanisain-idgham-naqis.1",
