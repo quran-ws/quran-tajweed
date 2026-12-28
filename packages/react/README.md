@@ -1,26 +1,70 @@
-# @quran.ws/tajweed-react
+# @quran.ws/tajweed-react: Quran tajweed in React
 
-React components that render Quran text with its tajweed (tajwid) rulings colour-marked, plus a legend of the rulings.
+React components that show an ayah with its tajweed (tajwid) rules in colour,
+and a legend of the colours. Each coloured part has a label for screen readers,
+and the text of the ayah is never changed.
 
 ```bash
-npm install @quran.ws/tajweed-react @quran.ws/tajweed-rules @quran.ws/tajweed-annotations
+npm install @quran.ws/tajweed-react @quran.ws/tajweed-rules @quran.ws/text
 ```
 
 ```tsx
 import corpus from '@quran.ws/tajweed-rules'
-import annotations from '@quran.ws/tajweed-annotations'
-import { TajweedText, TajweedLegend } from '@quran.ws/tajweed-react'
-import { unpack } from '@quran.ws/tajweed'
+import { TajweedLegend, TajweedText } from '@quran.ws/tajweed-react'
 
-<TajweedText text={ayahText} corpus={corpus} spans={unpack(annotations, corpus, '2:255')} />
-<TajweedLegend corpus={corpus} />
+export function Ayah({ text }: { text: string }) {
+  return (
+    <>
+      <TajweedText text={text} corpus={corpus} />
+      <TajweedLegend corpus={corpus} />
+    </>
+  )
+}
 ```
 
-Pass `spans` in production. The Quran is a fixed text, so there is no reason to
-run a matching engine in the browser — look the ayah up in
-[`@quran.ws/tajweed-annotations`](../annotations) instead. If you leave `spans` out, the
-component analyses the text itself, which is what a playground or an arbitrary
-passage needs.
+It shows the ayah with a coloured `<span>` for each rule, and a legend with one
+colour for each topic of the rules. `text` is one ayah in the Uthmani script. To
+get it from [`@quran.ws/text`](https://www.npmjs.com/package/@quran.ws/text):
+
+```ts
+import { Mushaf } from '@quran.ws/text'
+
+const { text } = (await Mushaf.hafs()).ayah(2, 255)
+```
+
+Node needs `with { type: 'json' }` after the import of `@quran.ws/tajweed-rules`.
+
+## Which package do I need?
+
+| You want to | Package |
+|---|---|
+| find the tajweed rules in a text, or colour it as HTML | [`@quran.ws/tajweed`](https://www.npmjs.com/package/@quran.ws/tajweed) |
+| show coloured ayahs in React | [`@quran.ws/tajweed-react`](https://www.npmjs.com/package/@quran.ws/tajweed-react) |
+| colour ayahs from a JSON file, with no engine in the app | [`@quran.ws/tajweed-annotations`](https://www.npmjs.com/package/@quran.ws/tajweed-annotations) |
+| use the colours of a printed tajweed mushaf | [`@quran.ws/tajweed-schemes`](https://www.npmjs.com/package/@quran.ws/tajweed-schemes) |
+| read the tajweed rules as JSON | [`@quran.ws/tajweed-rules`](https://www.npmjs.com/package/@quran.ws/tajweed-rules) |
+| look up rules or mark a text in the terminal | [`@quran.ws/tajweed-cli`](https://www.npmjs.com/package/@quran.ws/tajweed-cli) |
+| get the Quran text | [`@quran.ws/text`](https://www.npmjs.com/package/@quran.ws/text) |
+| draw mushaf pages with tajweed colours | [`@quran.ws/engine`](https://www.npmjs.com/package/@quran.ws/engine) for the web, [`@quran.ws/qvp-react-native`](https://www.npmjs.com/package/@quran.ws/qvp-react-native) for React Native |
+
+## Spans that are ready
+
+Without `spans`, the component finds the rules in the text itself. The Quran is
+a fixed text, so an app can look the ayah up in
+[`@quran.ws/tajweed-annotations`](https://www.npmjs.com/package/@quran.ws/tajweed-annotations)
+instead, and run no engine in the browser:
+
+```tsx
+import annotations from '@quran.ws/tajweed-annotations'
+import { unpack } from '@quran.ws/tajweed'
+
+<TajweedText text={editionText} corpus={corpus} spans={unpack(annotations, corpus, '2:255')} />
+```
+
+**These spans fit one text only**: `editionText` must come from
+[`editions/uthmani-hafs.json`](https://github.com/quran-ws/quran-tajweed/blob/main/editions/uthmani-hafs.json).
+They do not fit the text of `@quran.ws/text`, and nothing reports the error: the
+colours are on the wrong letters. For every other text, leave `spans` out.
 
 ## What it does that `dangerouslySetInnerHTML` would not
 
@@ -33,8 +77,9 @@ neighbours: `عَلَيۡهِمۡ` becomes `عَ` `لَيۡهِ` `مۡ`. Every c
 zero-width joiner where the letters either side join, and pushed past the marks
 written on the letter it lands on. Both belong to the drawing: nothing reaches
 the offsets or the text. `clusterEnd` and `bridgeJoins` are exported from
-[`@quran.ws/tajweed`](../core) for anyone rendering this some other way — see
-[docs/rendering.md](../../docs/rendering.md).
+[`@quran.ws/tajweed`](https://www.npmjs.com/package/@quran.ws/tajweed) for
+anyone rendering this some other way — see
+[docs/rendering.md](https://github.com/quran-ws/quran-tajweed/blob/main/docs/rendering.md).
 
 **Waqf marks keep the colour around them.** They tell the reciter where to
 pause; they are not part of the letter the ruling is about.
@@ -51,7 +96,7 @@ test holds it equal to the corpus's topic list.
 Render `<TajweedLegend />`. It iterates the corpus, so it is right whatever the
 topics are. The corpus says nothing outside them; colour without a legend
 suggests the colouring is complete when it is not — see
-[docs/coverage.md](../../docs/coverage.md).
+[docs/coverage.md](https://github.com/quran-ws/quran-tajweed/blob/main/docs/coverage.md).
 
 ## Props
 
@@ -62,6 +107,7 @@ suggests the colouring is complete when it is not — see
 | `spans` | precomputed spans; leave out to analyse on the fly |
 | `options` | engine options when `spans` is left out (`only`, `school`) |
 | `colors` | override the palette, keyed by topic id |
+| `scheme` | colour as a printed mushaf does: pass a scheme of [`@quran.ws/tajweed-schemes`](https://www.npmjs.com/package/@quran.ws/tajweed-schemes) |
 | `overlapping` | show every ruling rather than only the topmost |
 | `onSpanClick` | called with the span; makes each mark focusable |
 

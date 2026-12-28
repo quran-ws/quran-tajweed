@@ -1,20 +1,43 @@
-# @quran.ws/tajweed-rules
+# @quran.ws/tajweed-rules: tajweed rules as JSON
+
+The tajweed rules of Hafs as data: each rule with its Arabic name, its topic,
+the letters that it matches and its review status.
 
 The tajweed rule corpus: **8 topics → 32 categories → 64 ahkam → 201 rules**, for the riwayah of **Hafs ʿan ʿĀsim**.
 
 This package is data only. It has no dependencies and no code. The engine that
-runs it lives in [`@quran.ws/tajweed`](../core).
+runs it lives in [`@quran.ws/tajweed`](https://www.npmjs.com/package/@quran.ws/tajweed).
 
 ```bash
 npm install @quran.ws/tajweed-rules
 ```
 
 ```js
-import corpus from '@quran.ws/tajweed-rules'
+import corpus from '@quran.ws/tajweed-rules' with { type: 'json' }
+
+corpus.rules.find((rule) => rule.id === 'mutajanisain-ikhfa-shafawi.1')
+// { id: 'mutajanisain-ikhfa-shafawi.1', hukum: 'mutajanisain-ikhfa-shafawi', case: 'مْ + ب',
+//   label: { ar: 'اذا جاءت ميم ساكنة بعدها باء' }, scope: 'either', status: 'stable', … }
 
 corpus.riwayah // 'hafs-an-asim'
 corpus.rules.filter((rule) => rule.status === 'stable').length // 174
 ```
+
+Node needs `with { type: 'json' }` to import a JSON file. Most bundlers also take
+the import without it.
+
+## Which package do I need?
+
+| You want to | Package |
+|---|---|
+| find the tajweed rules in a text, or colour it as HTML | [`@quran.ws/tajweed`](https://www.npmjs.com/package/@quran.ws/tajweed) |
+| show coloured ayahs in React | [`@quran.ws/tajweed-react`](https://www.npmjs.com/package/@quran.ws/tajweed-react) |
+| colour ayahs from a JSON file, with no engine in the app | [`@quran.ws/tajweed-annotations`](https://www.npmjs.com/package/@quran.ws/tajweed-annotations) |
+| use the colours of a printed tajweed mushaf | [`@quran.ws/tajweed-schemes`](https://www.npmjs.com/package/@quran.ws/tajweed-schemes) |
+| read the tajweed rules as JSON | [`@quran.ws/tajweed-rules`](https://www.npmjs.com/package/@quran.ws/tajweed-rules) |
+| look up rules or mark a text in the terminal | [`@quran.ws/tajweed-cli`](https://www.npmjs.com/package/@quran.ws/tajweed-cli) |
+| get the Quran text | [`@quran.ws/text`](https://www.npmjs.com/package/@quran.ws/text) |
+| draw mushaf pages with tajweed colours | [`@quran.ws/engine`](https://www.npmjs.com/package/@quran.ws/engine) for the web, [`@quran.ws/qvp-react-native`](https://www.npmjs.com/package/@quran.ws/qvp-react-native) for React Native |
 
 ## Shape
 
@@ -34,7 +57,7 @@ join on them, store them, and expect them not to change.
 
 ## The CASE notation
 
-Documented in full in [docs/case-notation.md](../../docs/case-notation.md).
+Documented in full in [docs/case-notation.md](https://github.com/quran-ws/quran-tajweed/blob/main/docs/case-notation.md).
 `case` is a compact Arabic notation, designed so that someone qualified in
 tajweed but not in programming can write and check a rule:
 
@@ -60,8 +83,10 @@ Quranic annotation marks are always allowed between groups, in every scope.
 174 rules are `stable`. 16 are `disabled` — published, but not matched by
 default.
 
-They are kept rather than deleted because a silently missing rule looks exactly
-like a rule that was never written. Each disabled rule records a `gap` naming
+A `disputed` rule is matched, and its `disputed` field records the open question.
+
+The disabled rules are kept rather than deleted because a silently missing rule
+looks exactly like a rule that was never written. Each disabled rule records a `gap` naming
 what the CASE notation cannot yet say:
 
 | Gap | Rules | What is missing |
@@ -92,16 +117,17 @@ the previous value and the evidence, and is flagged `needsReview: true` until a
 qualified reviewer signs it off. The rule still matches in the meantime — the
 flag exists so the change stays visible instead of being buried in a diff.
 
-Four rules currently carry corrections, and eight more were newly written
-rather than migrated. All twelve are flagged `needsReview`. See
-[CONTRIBUTING.md](../../CONTRIBUTING.md) for what changing a rule requires.
+Rules that were newly written rather than migrated carry the same flag. To list
+all of them: `corpus.rules.filter((rule) => rule.needsReview)`. See
+[CONTRIBUTING.md](https://github.com/quran-ws/quran-tajweed/blob/main/CONTRIBUTING.md)
+for what changing a rule requires.
 
 ## Reading the text as printed
 
 A rule may set `matchAgainst: "original"`, meaning its pattern is written
 against the mushaf as printed rather than against the engine's normalised form.
-Only two rules do. المد اللازم الحرفي is identified by a maddah sitting over a
-consonant, which happens nowhere except the disjoined letters — and
+Few rules do. For example, المد اللازم الحرفي is identified by a maddah sitting
+over a consonant, which happens nowhere except the disjoined letters — and
 normalisation removes that mark on purpose, exactly so that no ordinary rule
 sees it.
 

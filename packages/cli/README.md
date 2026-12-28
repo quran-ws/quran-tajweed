@@ -1,16 +1,34 @@
-# @quran.ws/tajweed-cli
+# @quran.ws/tajweed-cli: tajweed rules in the terminal
 
-Command line for Quran tajweed (tajwid): look up the tajweed rules for Hafs, explain a rule, and annotate Arabic Quran text with where each rule applies.
+Look up the tajweed (tajwid) rules of Hafs, read what a rule says, and mark the
+rules in a Quran text: in colour, as JSON or as HTML.
+
+```bash
+npx @quran.ws/tajweed-cli rules qalqalah               # the rules of qalqalah
+npx @quran.ws/tajweed-cli explain madd-lazim-harfi.1   # what one rule says
+npx @quran.ws/tajweed-cli gaps                         # the rules that it cannot match yet
+```
+
+To have the command `tajweed` on your computer:
 
 ```bash
 npm install -g @quran.ws/tajweed-cli
 ```
 
-```bash
-npx @quran.ws/tajweed-cli rules qalqalah
-npx @quran.ws/tajweed-cli explain madd-lazim-harfi.1
-npx @quran.ws/tajweed-cli gaps
-```
+## Which package do I need?
+
+| You want to | Package |
+|---|---|
+| find the tajweed rules in a text, or colour it as HTML | [`@quran.ws/tajweed`](https://www.npmjs.com/package/@quran.ws/tajweed) |
+| show coloured ayahs in React | [`@quran.ws/tajweed-react`](https://www.npmjs.com/package/@quran.ws/tajweed-react) |
+| colour ayahs from a JSON file, with no engine in the app | [`@quran.ws/tajweed-annotations`](https://www.npmjs.com/package/@quran.ws/tajweed-annotations) |
+| use the colours of a printed tajweed mushaf | [`@quran.ws/tajweed-schemes`](https://www.npmjs.com/package/@quran.ws/tajweed-schemes) |
+| read the tajweed rules as JSON | [`@quran.ws/tajweed-rules`](https://www.npmjs.com/package/@quran.ws/tajweed-rules) |
+| look up rules or mark a text in the terminal | [`@quran.ws/tajweed-cli`](https://www.npmjs.com/package/@quran.ws/tajweed-cli) |
+| get the Quran text | [`@quran.ws/text`](https://www.npmjs.com/package/@quran.ws/text) |
+| draw mushaf pages with tajweed colours | [`@quran.ws/engine`](https://www.npmjs.com/package/@quran.ws/engine) for the web, [`@quran.ws/qvp-react-native`](https://www.npmjs.com/package/@quran.ws/qvp-react-native) for React Native |
+
+## The commands
 
 The CLI does two kinds of thing.
 
@@ -21,9 +39,14 @@ cannot express.
 **Annotating** needs text, which this tool does not ship and will not fetch:
 
 ```bash
-tajweed annotate --text "مَنْ تَكَلَّمَ سُوءًا"
+# the Hafs edition of the quran-tajweed repository
+curl -O https://raw.githubusercontent.com/quran-ws/quran-tajweed/v0.5.0/editions/uthmani-hafs.json
+
+tajweed annotate --edition uthmani-hafs.json --ref 112:1 --only qalqalah --format text
+# 112:1	22	24	qalqalah-kubra.1	دٌ
+
+tajweed annotate --edition uthmani-hafs.json --ref 2:255 --only madd
 echo "…" | tajweed annotate --format json
-tajweed annotate --edition ./my-edition.json --ref 2:255 --only madd
 ```
 
 `--format` is `ansi` (default), `json`, `html` or `text` (tab-separated
