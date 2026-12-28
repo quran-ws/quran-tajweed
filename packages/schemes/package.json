@@ -1,7 +1,7 @@
 {
   "name": "@quran.ws/tajweed-schemes",
   "version": "0.3.1",
-  "description": "Tajweed colours as JSON: the colour-coded tajweed legends of printed mushafs (Dar al-Maarifa, Lafz-e-Noor) and Quran.com, for @quran.ws/tajweed.",
+  "description": "Tajweed colors as JSON: the color-coded tajweed legends of printed mushafs (Dar al-Maarifa, Lafz-e-Noor) and Quran.com, for @quran.ws/tajweed.",
   "license": "CC-BY-4.0",
   "publishConfig": {
     "access": "public"

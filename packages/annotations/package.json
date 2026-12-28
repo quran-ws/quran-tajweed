@@ -1,7 +1,7 @@
 {
   "name": "@quran.ws/tajweed-annotations",
   "version": "0.3.1",
-  "description": "Quran tajweed JSON: for each ayah, which letters to colour and which tajweed rule applies. Precomputed for the Hafs Uthmani text; no engine needed.",
+  "description": "Quran tajweed JSON: for each ayah, which letters to color and which tajweed rule applies. Precomputed for the Hafs Uthmani text; no engine needed.",
   "license": "CC-BY-4.0",
   "publishConfig": {
     "access": "public"
