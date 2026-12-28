@@ -1,7 +1,7 @@
 {
   "name": "@quran.ws/tajweed-react",
   "version": "0.2.3",
-  "description": "React components for Quran tajweed: show ayahs with colour-coded tajweed rules and a legend, with labels for screen readers and the text unchanged.",
+  "description": "React components for Quran tajweed: ayahs with colour-coded tajweed rules, a legend, and labels for screen readers. No letter or mark of the text is changed.",
   "license": "MIT",
   "publishConfig": {
     "access": "public"

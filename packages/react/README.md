@@ -1,8 +1,8 @@
 # @quran.ws/tajweed-react: Quran tajweed in React
 
 React components that show an ayah with its tajweed (tajwid) rules in colour,
-and a legend of the colours. Each coloured part has a label for screen readers,
-and the text of the ayah is never changed.
+and a legend of the colours. Each coloured part has a label for screen readers.
+No letter or mark of the ayah is changed.
 
 ```bash
 npm install @quran.ws/tajweed-react @quran.ws/tajweed-rules @quran.ws/text
