@@ -1,7 +1,7 @@
 {
   "name": "@quran.ws/tajweed-cli",
   "version": "0.2.2",
-  "description": "Command line for Quran tajweed: look up tajweed rules, explain a rule, and annotate Arabic text with its tajweed spans.",
+  "description": "Tajweed CLI: look up tajweed rules, read what a rule says, and mark the tajweed of Quran text in the terminal, as JSON or as HTML.",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
@@ -29,19 +29,20 @@
   },
   "keywords": [
     "quran",
-    "qur'an",
-    "koran",
     "tajweed",
     "tajwid",
+    "tajweed-rules",
+    "quran-tajweed",
+    "quran-cli",
     "cli",
-    "command-line",
-    "arabic",
+    "terminal",
+    "qur'an",
+    "koran",
     "hafs",
-    "uthmani",
-    "islam",
-    "recitation",
-    "ayah"
+    "arabic",
+    "islam"
   ],
+  "homepage": "https://github.com/quran-ws/quran-tajweed/tree/main/packages/cli#readme",
   "bugs": {
     "url": "https://github.com/quran-ws/quran-tajweed/issues"
   }

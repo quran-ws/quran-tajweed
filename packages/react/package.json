@@ -1,7 +1,7 @@
 {
   "name": "@quran.ws/tajweed-react",
   "version": "0.2.3",
-  "description": "React components that render Quran text with tajweed rulings colour-marked, plus a legend; accessible and never alters the text.",
+  "description": "React components for Quran tajweed: ayahs with color-coded tajweed rules, a legend, and labels for screen readers. No letter or mark of the text is changed.",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
@@ -39,20 +39,24 @@
   },
   "keywords": [
     "quran",
-    "qur'an",
-    "koran",
     "tajweed",
     "tajwid",
     "react",
     "react-component",
-    "arabic",
+    "quran-tajweed",
+    "tajweed-rules",
+    "tajweed-colors",
+    "color-coded-tajweed",
+    "qur'an",
+    "koran",
     "ayah",
+    "surah",
     "hafs",
-    "uthmani",
+    "arabic",
     "islam",
-    "recitation",
-    "mushaf"
+    "typescript"
   ],
+  "homepage": "https://github.com/quran-ws/quran-tajweed/tree/main/packages/react#readme",
   "bugs": {
     "url": "https://github.com/quran-ws/quran-tajweed/issues"
   }

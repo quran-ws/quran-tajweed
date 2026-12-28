@@ -1,4 +1,7 @@
-# @quran.ws/tajweed-annotations
+# @quran.ws/tajweed-annotations: Quran tajweed as JSON
+
+For each ayah, this file says which letters have a tajweed rule, and which rule.
+An app looks up the ayah and colours the letters.
 
 Precomputed tajweed annotations for the whole muṣḥaf: **178,616 spans** from
 **185 rules**, across **6,235 of the 6,236 āyāt** of the riwāyah of
@@ -6,12 +9,45 @@ Precomputed tajweed annotations for the whole muṣḥaf: **178,616 spans** from
 
 This package is data only. It has no dependencies and no code. It exists so an
 app can render tajweed without shipping the engine — the engine that produced
-it is [`@quran.ws/tajweed`](../core), running the corpus in
-[`@quran.ws/tajweed-rules`](../rules).
+it is [`@quran.ws/tajweed`](https://www.npmjs.com/package/@quran.ws/tajweed), running
+the corpus in
+[`@quran.ws/tajweed-rules`](https://www.npmjs.com/package/@quran.ws/tajweed-rules).
 
 ```bash
 npm install @quran.ws/tajweed-annotations
 ```
+
+```js
+import annotations from '@quran.ws/tajweed-annotations' with { type: 'json' }
+
+// The text that the offsets belong to. Ship this file with your app.
+const edition = 'https://raw.githubusercontent.com/quran-ws/quran-tajweed/v0.5.0/editions/uthmani-hafs.json'
+const { ayahs } = await (await fetch(edition)).json()
+
+const letters = [...ayahs['112:1']]
+for (const [start, end, rule] of annotations.spans['112:1']) {
+  console.log(annotations.ruleIds[rule], letters.slice(start, end).join(''))
+}
+// the last line: qalqalah-kubra.1 دٌ
+```
+
+Node needs `with { type: 'json' }` to import a JSON file. Most bundlers also take
+the import without it.
+
+## Which package do I need?
+
+| You want to | Package |
+|---|---|
+| find the tajweed rules in a text, or colour it as HTML | [`@quran.ws/tajweed`](https://www.npmjs.com/package/@quran.ws/tajweed) |
+| show coloured ayahs in React | [`@quran.ws/tajweed-react`](https://www.npmjs.com/package/@quran.ws/tajweed-react) |
+| colour ayahs from a JSON file, with no engine in the app | [`@quran.ws/tajweed-annotations`](https://www.npmjs.com/package/@quran.ws/tajweed-annotations) |
+| use the colours of a printed tajweed mushaf | [`@quran.ws/tajweed-schemes`](https://www.npmjs.com/package/@quran.ws/tajweed-schemes) |
+| read the tajweed rules as JSON | [`@quran.ws/tajweed-rules`](https://www.npmjs.com/package/@quran.ws/tajweed-rules) |
+| look up rules or mark a text in the terminal | [`@quran.ws/tajweed-cli`](https://www.npmjs.com/package/@quran.ws/tajweed-cli) |
+| get the Quran text | [`@quran.ws/text`](https://www.npmjs.com/package/@quran.ws/text) |
+| draw mushaf pages with tajweed colours | [`@quran.ws/engine`](https://www.npmjs.com/package/@quran.ws/engine) for the web, [`@quran.ws/qvp-react-native`](https://www.npmjs.com/package/@quran.ws/qvp-react-native) for React Native |
+
+## What the file holds
 
 ```js
 import annotations from '@quran.ws/tajweed-annotations'
@@ -76,14 +112,18 @@ corpus does not yet match. Treat a missing key as "no spans", not as an error.
 ## What the offsets are measured against
 
 Everything here is pinned to one text. `edition.sha256` is the digest of the
-Uthmani Ḥafṣ edition in [`editions/`](../../editions), and `edition.ayahCount`
-is 6,236.
+Uthmani Ḥafṣ edition in
+[`editions/uthmani-hafs.json`](https://github.com/quran-ws/quran-tajweed/blob/main/editions/uthmani-hafs.json),
+and `edition.ayahCount` is 6,236. The text of
+[`@quran.ws/text`](https://www.npmjs.com/package/@quran.ws/text) is another edition,
+so these offsets do not fit it.
 
 **Check that digest before you use these offsets.** If your text differs from
 that edition by a single code point — a different normalisation, a stripped
 mark, a different waqf convention — every span after that point is wrong, and
 nothing will tell you. If the digests do not match, run
-[`@quran.ws/tajweed`](../core) over your own text instead of using this package.
+[`@quran.ws/tajweed`](https://www.npmjs.com/package/@quran.ws/tajweed) over your own
+text instead of using this package.
 
 ## No Quranic text is distributed here
 

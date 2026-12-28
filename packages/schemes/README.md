@@ -1,20 +1,46 @@
-# @quran.ws/tajweed-schemes
+# @quran.ws/tajweed-schemes: the colours of tajweed mushafs, as JSON
 
-The colour legends of tajweed mushafs, as data. Each scheme says which ahkam of
-[`@quran.ws/tajweed-rules`](../rules) that mushaf colours, in which colour, on
-which letters, and which class wins where two meet on one letter. Each one is
-audited against a copy of its source.
+Colour the tajweed of the Quran as a printed colour-coded mushaf does, with its
+colours and its legend. Each scheme says which ahkam of
+[`@quran.ws/tajweed-rules`](https://www.npmjs.com/package/@quran.ws/tajweed-rules)
+that mushaf colours, in which colour, on which letters, and which class wins
+where two meet on one letter. Each one is audited against a copy of its source.
 
 ```bash
-npm install @quran.ws/tajweed-schemes
+npm install @quran.ws/tajweed-schemes @quran.ws/tajweed @quran.ws/tajweed-rules @quran.ws/text
 ```
 
-```ts
-import { toHtml } from '@quran.ws/tajweed'
-import qurancom from '@quran.ws/tajweed-schemes/qurancom'
+```js
+import { Mushaf } from '@quran.ws/text'
+import corpus from '@quran.ws/tajweed-rules' with { type: 'json' }
+import scheme from '@quran.ws/tajweed-schemes/dar-al-maarifa' with { type: 'json' }
+import { Tajweed, toHtml } from '@quran.ws/tajweed'
 
-toHtml(text, spans, corpus, { scheme: qurancom })
+const { text } = (await Mushaf.hafs()).ayah(112, 1)
+toHtml(text, new Tajweed(corpus).analyze(text), corpus, { scheme })
+// … <span class="tajweed tajweed-qalqalah" … style="color:#12a8f0" …>…</span>
+
+scheme.classes[0].label.en   // 'Necessary madd, 6 counts'
+scheme.classes[0].color      // '#9a1040'
 ```
+
+Node needs `with { type: 'json' }` to import a JSON file. Most bundlers also take
+the import without it.
+
+## Which package do I need?
+
+| You want to | Package |
+|---|---|
+| find the tajweed rules in a text, or colour it as HTML | [`@quran.ws/tajweed`](https://www.npmjs.com/package/@quran.ws/tajweed) |
+| show coloured ayahs in React | [`@quran.ws/tajweed-react`](https://www.npmjs.com/package/@quran.ws/tajweed-react) |
+| colour ayahs from a JSON file, with no engine in the app | [`@quran.ws/tajweed-annotations`](https://www.npmjs.com/package/@quran.ws/tajweed-annotations) |
+| use the colours of a printed tajweed mushaf | [`@quran.ws/tajweed-schemes`](https://www.npmjs.com/package/@quran.ws/tajweed-schemes) |
+| read the tajweed rules as JSON | [`@quran.ws/tajweed-rules`](https://www.npmjs.com/package/@quran.ws/tajweed-rules) |
+| look up rules or mark a text in the terminal | [`@quran.ws/tajweed-cli`](https://www.npmjs.com/package/@quran.ws/tajweed-cli) |
+| get the Quran text | [`@quran.ws/text`](https://www.npmjs.com/package/@quran.ws/text) |
+| draw mushaf pages with tajweed colours | [`@quran.ws/engine`](https://www.npmjs.com/package/@quran.ws/engine) for the web, [`@quran.ws/qvp-react-native`](https://www.npmjs.com/package/@quran.ws/qvp-react-native) for React Native |
+
+## The schemes
 
 | Scheme | Source | Audited |
 | --- | --- | --- |
@@ -88,8 +114,8 @@ draws.ayah(2, 5)   // [{ word, first, last, classIndex, marksOnly }, …]
 Unlike text, a draw can colour a mark apart from its letter (`marksOnly`),
 as the Dār al-Maʿrifa print colours a dagger alef on a black letter. Waqf
 and sajdah signs are never coloured. The layout is in
-[`packages/core/src/draws.ts`](../core/src/draws.ts); `tajweed draws` writes
+[`packages/core/src/draws.ts`](https://github.com/quran-ws/quran-tajweed/blob/main/packages/core/src/draws.ts); `tajweed draws` writes
 one for a scheme of your own.
 
 How schemes work, why their colours are paper colours, and how to add a
-mushaf: [`docs/schemes.md`](../../docs/schemes.md).
+mushaf: [`docs/schemes.md`](https://github.com/quran-ws/quran-tajweed/blob/main/docs/schemes.md).

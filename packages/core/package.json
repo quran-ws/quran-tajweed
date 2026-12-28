@@ -1,7 +1,7 @@
 {
   "name": "@quran.ws/tajweed",
   "version": "0.4.1",
-  "description": "Tajweed engine for Quran text: finds where each tajweed rule applies in Hafs ayahs and returns code-point spans (Uthmani script).",
+  "description": "Quran tajweed engine for JavaScript: finds where each tajweed rule applies in Hafs text and returns the letters to color, as positions or HTML.",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
@@ -29,20 +29,25 @@
   },
   "keywords": [
     "quran",
-    "qur'an",
-    "koran",
     "tajweed",
     "tajwid",
+    "quran-tajweed",
     "tajweed-rules",
+    "tajweed-parser",
+    "tajweed-colors",
+    "color-coded-tajweed",
+    "qur'an",
+    "koran",
     "ayah",
     "surah",
     "hafs",
     "uthmani",
+    "recitation",
     "arabic",
     "islam",
-    "recitation",
     "typescript"
   ],
+  "homepage": "https://github.com/quran-ws/quran-tajweed/tree/main/packages/core#readme",
   "bugs": {
     "url": "https://github.com/quran-ws/quran-tajweed/issues"
   }

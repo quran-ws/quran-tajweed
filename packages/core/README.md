@@ -1,22 +1,44 @@
-# @quran.ws/tajweed
+# @quran.ws/tajweed: Quran tajweed for JavaScript
 
-Compiles the [tajweed rule corpus](../rules) and reports where each rule
-applies in Quranic text.
+Give this engine the text of an ayah. It returns each tajweed rule that applies
+and the letters to colour, as positions or as HTML. The rules are those of Hafs
+ʿan ʿĀsim, for text in the Uthmani script.
 
 ```bash
-npm install @quran.ws/tajweed @quran.ws/tajweed-rules
+npm install @quran.ws/tajweed @quran.ws/tajweed-rules @quran.ws/tajweed-schemes @quran.ws/text
 ```
 
-```ts
-import corpus from '@quran.ws/tajweed-rules'
-import { Tajweed, sliceSpan } from '@quran.ws/tajweed'
+```js
+import { Mushaf } from '@quran.ws/text'
+import corpus from '@quran.ws/tajweed-rules' with { type: 'json' }
+import scheme from '@quran.ws/tajweed-schemes/dar-al-maarifa' with { type: 'json' }
+import { Tajweed, toHtml } from '@quran.ws/tajweed'
 
-const tajweed = new Tajweed(corpus)
+const { text } = (await Mushaf.hafs()).ayah(112, 1)
+const spans = new Tajweed(corpus).analyze(text)
 
-for (const span of tajweed.analyze(ayahText)) {
-  console.log(span.hukumId, sliceSpan(ayahText, span))
-}
+spans.at(-1)
+// { start: 22, end: 24, ruleId: 'qalqalah-kubra.1', hukumId: 'qalqalah-kubra', … }
+
+toHtml(text, spans, corpus, { scheme })
+// … <span class="tajweed tajweed-qalqalah" … style="color:#12a8f0" …>…</span>
 ```
+
+Node needs `with { type: 'json' }` to import a JSON file. Most bundlers also take
+the import without it.
+
+## Which package do I need?
+
+| You want to | Package |
+|---|---|
+| find the tajweed rules in a text, or colour it as HTML | [`@quran.ws/tajweed`](https://www.npmjs.com/package/@quran.ws/tajweed) |
+| show coloured ayahs in React | [`@quran.ws/tajweed-react`](https://www.npmjs.com/package/@quran.ws/tajweed-react) |
+| colour ayahs from a JSON file, with no engine in the app | [`@quran.ws/tajweed-annotations`](https://www.npmjs.com/package/@quran.ws/tajweed-annotations) |
+| use the colours of a printed tajweed mushaf | [`@quran.ws/tajweed-schemes`](https://www.npmjs.com/package/@quran.ws/tajweed-schemes) |
+| read the tajweed rules as JSON | [`@quran.ws/tajweed-rules`](https://www.npmjs.com/package/@quran.ws/tajweed-rules) |
+| look up rules or mark a text in the terminal | [`@quran.ws/tajweed-cli`](https://www.npmjs.com/package/@quran.ws/tajweed-cli) |
+| get the Quran text | [`@quran.ws/text`](https://www.npmjs.com/package/@quran.ws/text) |
+| draw mushaf pages with tajweed colours | [`@quran.ws/engine`](https://www.npmjs.com/package/@quran.ws/engine) for the web, [`@quran.ws/qvp-react-native`](https://www.npmjs.com/package/@quran.ws/qvp-react-native) for React Native |
 
 ## It returns positions, not markup
 
@@ -24,6 +46,8 @@ for (const span of tajweed.analyze(ayahText)) {
 interface Span {
   start: number      // code-point position in the text YOU passed in
   end: number        // half-open
+  focusStart: number // the part that the ruling is about: colour this
+  focusEnd: number
   ruleId: string     // 'madd-muttasil.1'
   hukumId: string    // 'madd-muttasil'
   categoryId: string // 'madd-far-hamz'
@@ -31,11 +55,10 @@ interface Span {
 }
 ```
 
-For example, analysing ayah 112:1 (قُلۡ هُوَ ٱللَّهُ أَحَدٌ) returns four spans, one
-of which is:
+For example, one of the spans of ayah 112:1 (قُلۡ هُوَ ٱللَّهُ أَحَدٌ) is:
 
 ```js
-{ start: 22, end: 24, ruleId: 'qalqalah-kubra.1', hukumId: 'qalqalah-kubra', ... }
+{ start: 22, end: 24, focusStart: 22, focusEnd: 23, ruleId: 'qalqalah-kubra.1', hukumId: 'qalqalah-kubra', ... }
 // sliceSpan(text, span) === 'دٌ'  — the final د of أَحَدٌ, with its tanween
 ```
 
@@ -64,9 +87,10 @@ const end = clusterEnd(text, span.end)          // past the marks on that letter
 const chunks = bridgeJoins([before, span, after]) // joiners across each cut
 ```
 
-`toHtml` and [`@quran.ws/tajweed-react`](../react) already use both. Write your
-own renderer — an SVG overlay, a canvas, a native view — and you need them:
-[docs/rendering.md](../../docs/rendering.md) says why, including why the joiner
+`toHtml` and
+[`@quran.ws/tajweed-react`](https://www.npmjs.com/package/@quran.ws/tajweed-react)
+already use both. Write your own renderer — an SVG overlay, a canvas, a native view — and you need them:
+[docs/rendering.md](https://github.com/quran-ws/quran-tajweed/blob/main/docs/rendering.md) says why, including why the joiner
 has to be conditional.
 
 ## Spans overlap, on purpose

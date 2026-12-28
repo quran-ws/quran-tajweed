@@ -1,7 +1,7 @@
 {
   "name": "@quran.ws/tajweed-annotations",
   "version": "0.3.1",
-  "description": "Precomputed tajweed annotations for the whole Quran (Hafs, Uthmani): rule spans per ayah as code-point offsets, ready to render without an engine.",
+  "description": "Quran tajweed JSON: for each ayah, which letters to color and which tajweed rule applies. Precomputed for the Hafs Uthmani text; no engine needed.",
   "license": "CC-BY-4.0",
   "publishConfig": {
     "access": "public"
@@ -24,20 +24,25 @@
   },
   "keywords": [
     "quran",
-    "qur'an",
-    "koran",
     "tajweed",
     "tajwid",
+    "tajweed-json",
+    "quran-tajweed",
+    "tajweed-rules",
+    "tajweed-colors",
     "annotations",
+    "json",
+    "dataset",
+    "qur'an",
+    "koran",
     "ayah",
     "surah",
     "hafs",
     "uthmani",
     "arabic",
-    "islam",
-    "recitation",
-    "dataset"
+    "islam"
   ],
+  "homepage": "https://github.com/quran-ws/quran-tajweed/tree/main/packages/annotations#readme",
   "bugs": {
     "url": "https://github.com/quran-ws/quran-tajweed/issues"
   }
