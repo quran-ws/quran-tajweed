@@ -11,7 +11,7 @@
 import { resolveOverlaps, toFocus } from './engine.js'
 import { applyScheme, type Scheme, type SchemeSpan } from './scheme.js'
 import { bridgeJoins, clusterEndIn } from './shaping.js'
-import { ALLOWED_MARKS, isStackedMark, toCodePoints } from './unicode.js'
+import { UNCOLOURED_MARKS, isStackedMark, toCodePoints } from './unicode.js'
 import type { Corpus, Span } from './types.js'
 
 /**
@@ -122,7 +122,7 @@ export function toHtml(ayahText: string, spans: readonly Span[], corpus: Corpus,
     // A waqf mark is broken out so it keeps the default colour.
     let run = ''
     for (const char of chars.slice(start, end)) {
-      if (!ALLOWED_MARKS.includes(char)) {
+      if (!UNCOLOURED_MARKS.includes(char)) {
         run += char
         continue
       }

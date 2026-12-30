@@ -34,7 +34,7 @@
 import { editionDigest, orderedReferences, type Edition } from './edition.js'
 import { applyScheme, type Scheme, type SchemeSpan } from './scheme.js'
 import type { Label, Span } from './types.js'
-import { ALLOWED_MARKS } from './unicode.js'
+import { UNCOLOURED_MARKS } from './unicode.js'
 
 export const DRAWS_MAGIC = 'QTD1'
 export const DRAWS_VERSION = 1
@@ -112,7 +112,7 @@ export function drawsOfAyah(text: string, spans: readonly SchemeSpan[], classInd
       const to = Math.min(span.end, word.end) - 1 - word.start
       let first = -1
       for (let at = from; at <= to + 1; at++) {
-        const drawn = at <= to && !ALLOWED_MARKS.includes(word.chars[at]!)
+        const drawn = at <= to && !UNCOLOURED_MARKS.includes(word.chars[at]!)
         if (drawn && first < 0) first = at
         if (!drawn && first >= 0) {
           draws.push({ word: i + 1, first, last: at - 1, classIndex: index, marksOnly: MARK.test(word.chars[first]!) })

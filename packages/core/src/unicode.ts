@@ -150,6 +150,12 @@ export const ALLOWED_MARKS: readonly string[] = [
   '\u{06E9}', // ۩
 ]
 
+/**
+ * Signs a renderer leaves uncoloured inside a span. ALLOWED_MARKS and ۛ, the
+ * sign of معانقة, which the normaliser strips and so is not in that list.
+ */
+export const UNCOLOURED_MARKS: readonly string[] = [...ALLOWED_MARKS, '\u{06DB}']
+
 /** Harakat, tanween, shadda and sukoon — U+064B..U+0652. */
 export function isDiacritic(char: string | undefined): boolean {
   if (char === undefined) {
