@@ -31,7 +31,7 @@
  * (the dagger alef of ذَٰلِكَ), so the letter that carries them keeps its colour.
  */
 
-import { editionDigest, orderedReferences, type Edition } from './edition.js'
+import { editionAliases, editionDigest, orderedReferences, type Edition } from './edition.js'
 import { applyScheme, type Scheme, type SchemeSpan } from './scheme.js'
 import type { Label, Span } from './types.js'
 import { UNCOLOURED_MARKS } from './unicode.js'
@@ -63,7 +63,8 @@ export interface DrawsHeader {
   readonly corpusVersion: string
   /** The languages the print's legend is written in; see `Scheme.printed`. */
   readonly printed: readonly string[]
-  readonly edition: { readonly id: string; readonly sha256: string }
+  /** `aliases`: the ids this edition had before, if any; see `EDITION_ALIASES`. */
+  readonly edition: { readonly id: string; readonly sha256: string; readonly aliases?: readonly string[] }
   /** The classes, in the order a record's class byte indexes them. */
   readonly classes: readonly DrawsClass[]
   /** The printed legend: classes sharing a colour and a label are one entry. Indexes into `classes`. */
@@ -218,7 +219,9 @@ export async function drawEdition(
     const text = edition.ayahs[reference]!
     return { surah, ayah, text, spans: applyScheme(text, analyze(text, reference), scheme) }
   })
-  const header = drawsHeader(scheme, { id: edition.id, sha256: await editionDigest(edition) }, corpusVersion)
+  const aliases = editionAliases(edition.id)
+  const named = { id: edition.id, sha256: await editionDigest(edition), ...(aliases.length ? { aliases } : {}) }
+  const header = drawsHeader(scheme, named, corpusVersion)
   return encodeDraws(header, ayahs)
 }
 

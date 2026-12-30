@@ -1,7 +1,7 @@
 /**
  * Measures the distance between two editions, and writes it down.
  *
- *   pnpm edition:diff editions/uthmani-hafs.json editions/hafs-quran-text.json
+ *   pnpm edition:diff editions/uthmani-hafs.json editions/hafs-kfgqpc-1441.json
  *
  * `edition:check` answers "can the engine read this text at all". This answers
  * the harder question: given two editions a reader would call the same muṣḥaf,

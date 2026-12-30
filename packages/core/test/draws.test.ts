@@ -20,7 +20,7 @@ import type { Corpus } from '../src/types.js'
 import { UNCOLOURED_MARKS } from '../src/unicode.js'
 
 const root = join(import.meta.dirname, '..', '..', '..')
-const edition = JSON.parse(readFileSync(join(root, 'editions', 'hafs-quran-text.json'), 'utf8')) as Edition
+const edition = JSON.parse(readFileSync(join(root, 'editions', 'hafs-kfgqpc-1441.json'), 'utf8')) as Edition
 const engine = new Tajweed(corpus as unknown as Corpus)
 const references = orderedReferences(edition)
 const schemesDir = join(root, 'packages', 'schemes')

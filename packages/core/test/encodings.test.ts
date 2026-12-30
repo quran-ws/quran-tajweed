@@ -13,7 +13,7 @@
  * mark the normaliser does not recognise is not an error, it is a rule that
  * quietly matches nothing.
  *
- * `editions/uthmani-hafs.json` is the first form; `editions/hafs-quran-text.json`,
+ * `editions/uthmani-hafs.json` is the first form; `editions/hafs-kfgqpc-1441.json`,
  * built from the KFGQPC packages by way of quran-ws/quran-text, is the second.
  * The corpus-wide measurement is `pnpm edition:diff`.
  */
@@ -128,7 +128,7 @@ describe('the imāla, drawn two ways', () => {
   it('reads the dot below and the empty-centre low stop alike', () => {
     // 11:41, مَجۡرٜىٰهَا — the one imāla in Ḥafṣ. `editions/uthmani-hafs.json`
     // writes U+06EA under the rāʾ; the KFGQPC-derived
-    // `editions/hafs-quran-text.json` writes U+065C. Same ruling, same place,
+    // `editions/hafs-kfgqpc-1441.json` writes U+065C. Same ruling, same place,
     // two code points.
     const lowStop = RA + EMPTY_CENTRE_LOW_STOP + ALEF_MAQSURA + SUPERSCRIPT_ALEF
     const dotBelow = RA + IMALA_DOT_BELOW + ALEF_MAQSURA + SUPERSCRIPT_ALEF
@@ -139,7 +139,7 @@ describe('the imāla, drawn two ways', () => {
   it('does not leave the dot below in the normalised text', () => {
     // An undeclared mark is not an error and not a ruling — it survives, and the
     // letter before it reads as sakin to every rule that looks. That is what
-    // `pnpm edition:check` caught on hafs-quran-text, and #29 is the fix.
+    // `pnpm edition:check` caught on hafs-kfgqpc-1441, and #29 is the fix.
     expect(normalize(RA + IMALA_DOT_BELOW + ALEF_MAQSURA).text).not.toContain(IMALA_DOT_BELOW)
   })
 })

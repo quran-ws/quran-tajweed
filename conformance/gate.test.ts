@@ -29,14 +29,15 @@ function check(editionPath: string): number {
 
 describe('edition:check', () => {
   it('passes the editions this repository ships', () => {
-    expect(check(join(root, 'editions', 'hafs-quran-text.json'))).toBe(0)
+    expect(check(join(root, 'editions', 'hafs-kfgqpc-1441.json'))).toBe(0)
     expect(check(join(root, 'editions', 'uthmani-hafs.json'))).toBe(0)
+    expect(check(join(root, 'editions', 'hafs-kfgqpc-1405.json'))).toBe(0)
   })
 
   it('fails an edition whose tanween the normaliser cannot read', () => {
     // Exactly the failure the tanween work in this PR fixed, reintroduced: strip
     // the open tanween and the whole idgham/ikhfa/iqlab/izhar family goes quiet.
-    const edition = JSON.parse(readFileSync(join(root, 'editions', 'hafs-quran-text.json'), 'utf8')) as {
+    const edition = JSON.parse(readFileSync(join(root, 'editions', 'hafs-kfgqpc-1441.json'), 'utf8')) as {
       ayahs: Record<string, string>
     }
     for (const reference of Object.keys(edition.ayahs)) {

@@ -1,5 +1,6 @@
 {
   "name": "quran-tajweed",
+  "version": "0.6.0",
   "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "type": "module",
@@ -24,6 +25,7 @@
     "playground:build": "tsx scripts/build-playground.ts",
     "edition:check": "tsx scripts/check-edition.ts",
     "edition:diff": "tsx scripts/compare-editions.ts",
+    "prints:diff": "tsx scripts/compare-prints.ts",
     "inspect": "tsx scripts/inspect.ts",
     "make-edition": "tsx scripts/make-edition.ts",
     "import:quran-text": "tsx scripts/import-quran-text.ts"

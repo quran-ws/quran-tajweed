@@ -15,19 +15,31 @@
       }
     },
     "other": {
-      "id": "hafs-quran-text",
-      "path": "editions/hafs-quran-text.json",
+      "id": "hafs-kfgqpc-1441",
+      "path": "editions/hafs-kfgqpc-1441.json",
       "sha256": "9e8f389fd43a2b5d159d080c2153cc1b67373663a560bc4fc294267b852d4d88",
       "source": {
         "repository": "quran-ws/quran-text",
-        "read": "quran-ws/quran-text: data/mushaf/hafs.json",
-        "dataset": "2026-09-08",
-        "edition": "hafs",
+        "commit": "13f460207b0ef60d4921d057c48a3137f61fccc5",
+        "read": "data/mushafs/hafs-kfgqpc-1441.json",
+        "file_sha256": "f7c5c360e89b9aaec14331e17c5d50f1ffa9cd6ba4bbb119a61377c6033d3140",
+        "dataset": "2026-12-31",
+        "year_hijri": 1441,
+        "text": {
+          "id": "hafs",
+          "version": "1.0.0"
+        },
+        "letters": "not_compared",
         "kfgqpc": {
           "package": "UthmanicHafs-v-3.0.zip",
           "member": "UthmanicHafs-v-3.0.docx",
           "release_year": 2026,
-          "sha256": "cdec7341b7c684e7b8dd469c4b68988914d2784e924c7e6cbb9cb4b57c24f013"
+          "sha256": "cdec7341b7c684e7b8dd469c4b68988914d2784e924c7e6cbb9cb4b57c24f013",
+          "origin": {
+            "recorded": false,
+            "portal": "https://qurancomplex.gov.sa",
+            "note": "Obtained from the publisher's site, qurancomplex.gov.sa, as the maintainer states. The URL of the file and the date it was fetched were not kept, and the KFGQPC archive does not hold it, so it is verifiable against the SHA-256 above but cannot be fetched again from a recorded address. On 2026-11-15 the site's fonts section offered no download («قريباً»). No URL is guessed. See docs/sources.md."
+          }
         }
       }
     }

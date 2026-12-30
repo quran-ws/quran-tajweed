@@ -48,7 +48,7 @@ const typed = corpus as unknown as Corpus
  */
 const KNOWN_ZERO_WIDTH = new Map([['always-tarqeeq.1', 277]])
 
-const editions = ['uthmani-hafs', 'hafs-quran-text']
+const editions = ['uthmani-hafs', 'hafs-kfgqpc-1441', 'hafs-kfgqpc-1405']
   .map((id) => ({ id, path: join(here, '..', 'editions', `${id}.json`) }))
   .filter((e) => {
     try {

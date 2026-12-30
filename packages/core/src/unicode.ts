@@ -68,7 +68,7 @@ export const SMALL_LOW_SEEN = '\u{06E3}' // ۣ
  * مَجۡرٜىٰهَا at 11:41, the one imāla in Ḥafṣ.
  *
  * The same ruling is written two ways: U+06EA in `editions/uthmani-hafs.json`,
- * U+065C in the KFGQPC-derived `editions/hafs-quran-text.json`. Both are
+ * U+065C in the KFGQPC-derived `editions/hafs-kfgqpc-1441.json`. Both are
  * stripped, so the two editions normalise alike. That is a normalisation class
  * rather than a ruling — imāla is an instruction about the quality of a vowel,
  * no CASE pattern refers to it, and the offset map puts the mark back inside the

@@ -32,10 +32,13 @@ governs for that material. Names, logos and trademarks are not licensed.
 
 On editions/, which is not one thing:
 
-  hafs-quran-text.json  is taken from quran-ws/quran-text, and through it from
-                        the KFGQPC package named in the file's own `source`
-                        block, with that package's SHA-256. The KFGQPC terms
-                        below govern it.
+  hafs-kfgqpc-1441.json and hafs-kfgqpc-1405.json
+                        are taken from quran-ws/quran-text, and through it from
+                        the KFGQPC package named in each file's own `source`
+                        block, with that package's SHA-256; the waqf signs of
+                        each are those of its printed muṣḥaf. The KFGQPC terms
+                        below govern them. hafs-quran-text.json is the earlier
+                        name of hafs-kfgqpc-1441.json, a link to it.
 
   uthmani-hafs.json     was exported from an earlier application and where its
                         text came from before that was not recorded. It is NOT

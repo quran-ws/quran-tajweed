@@ -1,6 +1,6 @@
 {
   "name": "@quran.ws/tajweed-rules",
-  "version": "0.3.1",
+  "version": "0.6.0",
   "description": "Tajweed rules as JSON: the rules of Hafs by topic, with Arabic names, letter patterns and review status, for Quran apps and tajweed lessons.",
   "license": "CC-BY-4.0",
   "publishConfig": {
