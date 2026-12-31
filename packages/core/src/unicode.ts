@@ -68,7 +68,7 @@ export const SMALL_LOW_SEEN = '\u{06E3}' // ۣ
  * مَجۡرٜىٰهَا at 11:41, the one imāla in Ḥafṣ.
  *
  * The same ruling is written two ways: U+06EA in `editions/uthmani-hafs.json`,
- * U+065C in the KFGQPC-derived `editions/hafs-quran-text.json`. Both are
+ * U+065C in the KFGQPC-derived `editions/hafs-kfgqpc-1441.json`. Both are
  * stripped, so the two editions normalise alike. That is a normalisation class
  * rather than a ruling — imāla is an instruction about the quality of a vowel,
  * no CASE pattern refers to it, and the offset map puts the mark back inside the
@@ -149,6 +149,12 @@ export const ALLOWED_MARKS: readonly string[] = [
   '\u{06DE}', // ۞
   '\u{06E9}', // ۩
 ]
+
+/**
+ * Signs a renderer leaves uncoloured inside a span. ALLOWED_MARKS and ۛ, the
+ * sign of معانقة, which the normaliser strips and so is not in that list.
+ */
+export const UNCOLOURED_MARKS: readonly string[] = [...ALLOWED_MARKS, '\u{06DB}']
 
 /** Harakat, tanween, shadda and sukoon — U+064B..U+0652. */
 export function isDiacritic(char: string | undefined): boolean {

@@ -14,7 +14,7 @@
  */
 
 export interface Edition {
-  /** Stable identifier, e.g. `hafs-quran-text`. */
+  /** Stable identifier, `<riwayah>-kfgqpc-<year>` as quran-text names a muṣḥaf. */
   readonly id: string
   readonly riwayah: string
   readonly script: string
@@ -30,6 +30,25 @@ export interface Edition {
   readonly source?: string | Readonly<Record<string, unknown>>
   /** Ayah text keyed by `surah:ayah`. */
   readonly ayahs: Readonly<Record<string, string>>
+}
+
+/**
+ * Ids this repository published before editions were named as quran-text names
+ * muṣḥafs, and the id each now has. The text behind the two is the same, digest
+ * and all.
+ */
+export const EDITION_ALIASES: Readonly<Record<string, string>> = {
+  'hafs-quran-text': 'hafs-kfgqpc-1441',
+}
+
+/** The current id of an edition, given that or an earlier one. */
+export function canonicalEditionId(id: string): string {
+  return EDITION_ALIASES[id] ?? id
+}
+
+/** The earlier ids of an edition. */
+export function editionAliases(id: string): string[] {
+  return Object.keys(EDITION_ALIASES).filter((alias) => EDITION_ALIASES[alias] === id)
 }
 
 /**

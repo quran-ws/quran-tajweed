@@ -36,6 +36,9 @@ export {
   orderedReferences,
   assertEdition,
   EditionMismatchError,
+  EDITION_ALIASES,
+  canonicalEditionId,
+  editionAliases,
   type Edition,
 } from './edition.js'
 export { unpack, packSpan, type Annotations, type PackedSpan } from './annotations.js'

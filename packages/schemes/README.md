@@ -93,20 +93,28 @@ The ids `indo-pak` and `indo-pak-16-line` of 0.2 are `lafz-e-noor` and
 
 ## Draws: the colours by word
 
-Each release also carries `draws/<id>.qtd`, one file a scheme: for every word
-of the Qurʾān, which of its letters the scheme colours, and with which class.
-It holds no Qurʾānic text. The words and letters are those of the KFGQPC text
-(`editions/hafs-quran-text.json`), the text that
-[quran-engine](https://github.com/quran-ws/quran-engine) draws, so the engine
-colours a page from the file with no analysis of its own. A file is 140 to
-340 KiB; an app ships only the schemes it offers.
+Each release also carries the draws: for every word of the Qurʾān, which of its
+letters a scheme colours, and with which class. There is one file a scheme and a
+muṣḥaf:
+
+| Muṣḥaf | File |
+| --- | --- |
+| `hafs-kfgqpc-1405` | `draws/hafs-kfgqpc-1405/<id>.qtd` |
+| `hafs-kfgqpc-1441` | `draws/hafs-kfgqpc-1441/<id>.qtd` |
+
+A file holds no Qurʾānic text, only offsets, so
+[quran-engine](https://github.com/quran-ws/quran-engine) colours a page from it
+with no analysis of its own. A file is 140 to 340 KiB; an app ships only those
+it offers. `draws/<id>.qtd`, the path of releases before 0.6, is the
+`hafs-kfgqpc-1441` file. Its header's edition id was `hafs-quran-text`, which
+`edition.aliases` still gives.
 
 ```ts
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { decodeDraws } from '@quran.ws/tajweed'
 
-const file = createRequire(import.meta.url).resolve('@quran.ws/tajweed-schemes/draws/dar-al-maarifa')
+const file = createRequire(import.meta.url).resolve('@quran.ws/tajweed-schemes/draws/hafs-kfgqpc-1405/dar-al-maarifa')
 const draws = decodeDraws(readFileSync(file))
 draws.ayah(2, 5)   // [{ word, first, last, classIndex, marksOnly }, …]
 ```

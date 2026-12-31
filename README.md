@@ -14,7 +14,7 @@ Use it for Tajweed colouring, explaining rules while reading, and building recit
 
 | | |
 |---|---|
-| **Package** | `@quran.ws/tajweed-annotations` · `0.2.1` |
+| **Package** | `@quran.ws/tajweed-annotations` · `0.6.0` |
 | **Rules** | 197 authored · 179 produce spans |
 | **Spans** | 175,901 precomputed |
 | **Licence** | CC BY 4.0 (the corpus, annotations and editions) · MIT (the engine and tools) |
@@ -50,6 +50,17 @@ toHtml(text, spans, corpus, { scheme: darAlMaarifa })
 Each one is audited against its copy, and every place where it and the print
 differ is listed with the reason: [`packages/schemes`](packages/schemes). How
 schemes work and how to add a mushaf: [`docs/schemes.md`](docs/schemes.md).
+
+## Muṣḥafs
+
+| Muṣḥaf | Edition |
+| --- | --- |
+| Madinah, Ḥafṣ, 1405H | [`editions/hafs-kfgqpc-1405.json`](editions/hafs-kfgqpc-1405.json) |
+| Madinah, Ḥafṣ, 1441H | [`editions/hafs-kfgqpc-1441.json`](editions/hafs-kfgqpc-1441.json) |
+
+Both get the same rulings and colours, each at the offsets of its own text, and
+each has its draws in [`packages/schemes`](packages/schemes). How they are made:
+[`docs/editions.md`](docs/editions.md).
 
 ## What is in here
 

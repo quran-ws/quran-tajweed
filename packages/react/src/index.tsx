@@ -26,7 +26,7 @@ import {
   type TajweedOptions,
 } from '@quran.ws/tajweed'
 
-const WAQF_MARKS = new Set(['\u{06DA}', '\u{06D7}', '\u{06D6}', '\u{06D9}', '\u{06D8}', '\u{06DE}', '\u{06E9}'])
+const WAQF_MARKS = new Set(['\u{06DA}', '\u{06D7}', '\u{06D6}', '\u{06D9}', '\u{06D8}', '\u{06DB}', '\u{06DE}', '\u{06E9}'])
 
 export interface TajweedTextProps {
   /** The ayah text, exactly as your source has it. It is never modified. */

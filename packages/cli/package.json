@@ -1,6 +1,6 @@
 {
   "name": "@quran.ws/tajweed-cli",
-  "version": "0.2.2",
+  "version": "0.6.0",
   "description": "Tajweed CLI: look up tajweed rules, read what a rule says, and mark the tajweed of Quran text in the terminal, as JSON or as HTML.",
   "license": "MIT",
   "publishConfig": {

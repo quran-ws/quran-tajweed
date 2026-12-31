@@ -76,7 +76,7 @@ span to whole letters. A scheme colours the letter that carries the mark, and
 its audit records those places as `agree-letter`.
 
 A renderer that draws each letter as its own shape can do what text cannot.
-The draws of a scheme (`packages/schemes/draws/<id>.qtd`, written by
+The draws of a scheme (`packages/schemes/draws/<mushaf>/<id>.qtd`, written by
 `drawEdition`) mark such a run `marksOnly`, and quran-engine colours the mark
 and leaves its letter in ink.
 

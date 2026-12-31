@@ -47,6 +47,63 @@ want to know that before anyone reads the output.
 The check verifies *shape*, not rulings. A clean report means the engine can
 read your edition — not that the output is correct for it.
 
+## The muṣḥafs
+
+An edition of a printed muṣḥaf is named as quran-text names it,
+`<riwayah>-kfgqpc-<year>`.
+
+| Edition | Muṣḥaf | Waqf signs |
+| --- | --- | --- |
+| `editions/hafs-kfgqpc-1405.json` | Madinah, Ḥafṣ, approved in 1405H | 4,359 of six kinds |
+| `editions/hafs-kfgqpc-1441.json` | Madinah, Ḥafṣ, 1441H | 4,272 of five kinds |
+
+Both have the same 77,432 words. 352 words carry another waqf sign, in 326
+āyahs. `editions/hafs-quran-text.json`, the name `hafs-kfgqpc-1441` had before
+0.6, is a link to it.
+
+### How they are made
+
+`pnpm import:quran-text --mushaf <id>` reads `data/mushafs/<id>.json` of
+quran-ws/quran-text at one commit, named in
+[`scripts/quran-text.json`](../scripts/quran-text.json), and puts each muṣḥaf's
+signs back on its words. To move to newer data, change the commit there and
+import both again. CI imports both and fails if a file differs.
+
+quran-text reads the waqf signs of each muṣḥaf from its print. It does not
+claim to have compared the letters and vowel signs of either with the print
+(`mushaf.letters` is `not_compared`, copied into each file's `source`).
+
+```bash
+pnpm annotate editions/hafs-kfgqpc-1405.json
+pnpm prints:diff    # reports/hafs-kfgqpc-1405-vs-hafs-kfgqpc-1441.json
+```
+
+No rule needs data of its own for either muṣḥaf. A rule that depends on
+stopping is applied at the end of an āyah only, never at a waqf sign, and the
+engine reads across every waqf sign. So the rulings are the same letter for
+letter, and so are the coloured letters of every scheme, which
+`conformance/hafs-kfgqpc-1405.test.ts` holds. What differs is the offsets after
+a changed sign: use the annotations or draws of your muṣḥaf.
+
+### Checking against the letter pages of 1405
+
+The labelled letter pages of the 1405H muṣḥaf are not in this repository. With
+them, `conformance/letter-pages.test.ts` checks that each letter and mark a
+ruling covers is drawn where its offset says:
+
+```bash
+QURAN_LETTER_PAGES=<folder of 001.svg … 604.svg> pnpm test letter-pages
+```
+
+Without the folder the test is skipped, in CI too. A renderer of these pages
+needs to know three things:
+
+- Where the ۞ opens a word, the pages' `data-at` counts it and the space after
+  it, so it is two higher than the offset in the word.
+- In 277 words the print draws the maddah of أٓ as a fatḥah, and the page names
+  it `fathah`.
+- The tatweel of لِّـجِبۡرِيلَ (2:97) has no ink of its own.
+
 ## The differences that come up most
 
 **Precomposed آ.** The reference edition writes this as two code points, U+0627

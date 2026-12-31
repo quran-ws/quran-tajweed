@@ -7,7 +7,7 @@ which text, and where did that text come from?*
 This repository ships two editions of Ḥafṣ ʿan ʿĀṣim, and only one of them can
 answer it.
 
-| | `editions/uthmani-hafs.json` | `editions/hafs-quran-text.json` |
+| | `editions/uthmani-hafs.json` | `editions/hafs-kfgqpc-1441.json` |
 |---|---|---|
 | Provenance | exported from the tajweed application; the step before that was not recorded | quran-ws/quran-text → KFGQPC `UthmanicHafs-v-3.0.zip`, with its SHA-256 |
 | Checkable | no | yes, to a published package digest |
@@ -16,20 +16,20 @@ answer it.
 The second is built by
 
 ```sh
-pnpm import:quran-text                       # from https://text.quran.ws
-pnpm import:quran-text --from ../quran-text  # from a checkout
+pnpm import:quran-text                               # from GitHub
+pnpm import:quran-text --from ../quran-text          # from a checkout
 ```
 
-Both routes produce the same edition, digest `a347fc57…` — which is itself worth
-knowing, because reading quran-text's `data/mushaf/hafs.json` naively does not:
-the waqf, sajdah and division signs live in a separate layer there and have to be
-put back, and a text without them is a different string in which every offset is a
-different number. The importer does that, and the two routes agreeing is the check.
+Both read `data/mushafs/hafs-kfgqpc-1441.json` at the commit named in
+[`scripts/quran-text.json`](../scripts/quran-text.json). The waqf, sajdah and
+division signs are a separate layer there and are put back on their words: a
+text without them is a different string in which every offset is a different
+number. See [`editions.md`](editions.md) for the other muṣḥaf.
 
 ## What the two editions disagree about
 
 Regenerate with `pnpm edition:diff`; the numbers below are read from
-[`reports/hafs-quran-text-vs-uthmani-hafs.json`](../reports/hafs-quran-text-vs-uthmani-hafs.json),
+[`reports/hafs-kfgqpc-1441-vs-uthmani-hafs.json`](../reports/hafs-kfgqpc-1441-vs-uthmani-hafs.json),
 which is committed so that a change in them arrives as a diff.
 
 Of **6,236** ayahs, **2,715** are byte-identical as they stand. **6,232** are the

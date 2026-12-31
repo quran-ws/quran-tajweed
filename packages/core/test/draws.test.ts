@@ -17,10 +17,10 @@ import { orderedReferences, type Edition } from '../src/edition.js'
 import { applyScheme, type Scheme, type SchemeSpan } from '../src/scheme.js'
 import { decodeDraws, drawsHeader, drawsOfAyah, encodeDraws, type DrawsAyah } from '../src/draws.js'
 import type { Corpus } from '../src/types.js'
-import { ALLOWED_MARKS } from '../src/unicode.js'
+import { UNCOLOURED_MARKS } from '../src/unicode.js'
 
 const root = join(import.meta.dirname, '..', '..', '..')
-const edition = JSON.parse(readFileSync(join(root, 'editions', 'hafs-quran-text.json'), 'utf8')) as Edition
+const edition = JSON.parse(readFileSync(join(root, 'editions', 'hafs-kfgqpc-1441.json'), 'utf8')) as Edition
 const engine = new Tajweed(corpus as unknown as Corpus)
 const references = orderedReferences(edition)
 const schemesDir = join(root, 'packages', 'schemes')
@@ -34,7 +34,7 @@ function bySpans(text: string, spans: readonly SchemeSpan[], classIndex: Map<str
   for (const span of spans) for (let i = span.start; i < span.end; i++) classes[i] = classIndex.get(span.classId)!
   // A waqf or sajdah sign keeps the ink's colour, as toHtml leaves it.
   ;[...text].forEach((char, i) => {
-    if (ALLOWED_MARKS.includes(char)) classes[i] = -1
+    if (UNCOLOURED_MARKS.includes(char)) classes[i] = -1
   })
   // A space is never drawn, and ۞ and ۩ standing alone are not words of the page.
   // ۩ written on a word, as in 53:62, is part of that word.

@@ -1,6 +1,6 @@
 {
   "name": "@quran.ws/tajweed",
-  "version": "0.4.1",
+  "version": "0.6.0",
   "description": "Quran tajweed engine for JavaScript: finds where each tajweed rule applies in Hafs text and returns the letters to color, as positions or HTML.",
   "license": "MIT",
   "publishConfig": {
