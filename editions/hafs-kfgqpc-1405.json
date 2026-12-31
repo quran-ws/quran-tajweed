@@ -4,9 +4,9 @@
   "script": "uthmani",
   "source": {
     "repository": "quran-ws/quran-text",
-    "commit": "13f460207b0ef60d4921d057c48a3137f61fccc5",
+    "commit": "75bbdd2bf28743194502b7fe2c778e048f3d6e15",
     "read": "data/mushafs/hafs-kfgqpc-1405.json",
-    "file_sha256": "803c0140e6e42da1ff128a394a5cb8a4a03611bd65e242f5abb5e56ee25f19b8",
+    "file_sha256": "5241054244f05f0683732ba7a9a7b708fdef55057c156fd09dd96166c2041c93",
     "dataset": "2026-12-31",
     "year_hijri": 1405,
     "text": {

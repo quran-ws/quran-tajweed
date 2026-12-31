@@ -20,9 +20,9 @@
       "sha256": "9e8f389fd43a2b5d159d080c2153cc1b67373663a560bc4fc294267b852d4d88",
       "source": {
         "repository": "quran-ws/quran-text",
-        "commit": "13f460207b0ef60d4921d057c48a3137f61fccc5",
+        "commit": "75bbdd2bf28743194502b7fe2c778e048f3d6e15",
         "read": "data/mushafs/hafs-kfgqpc-1441.json",
-        "file_sha256": "f7c5c360e89b9aaec14331e17c5d50f1ffa9cd6ba4bbb119a61377c6033d3140",
+        "file_sha256": "908b1b48a7b45eb92657bc0c01c6c350f503ab7f0a741fa5694c6e3b108f45e3",
         "dataset": "2026-12-31",
         "year_hijri": 1441,
         "text": {
